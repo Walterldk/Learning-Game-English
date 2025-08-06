@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Learning Game - Aprende Inglés Jugando</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Pantalla de inicio -->
+        <div id="start-screen" class="screen active">
+            <div class="game-header">
+                <h1>🎓 English Learning Game</h1>
+                <p>Aprende inglés de manera divertida</p>
+            </div>
+            
+            <div class="menu-options">
+                <button id="start-btn" class="btn primary-btn">🚀 Comenzar Juego</button>
+                <button id="instructions-btn" class="btn secondary-btn">📖 Instrucciones</button>
+                <button id="stats-btn" class="btn secondary-btn">📊 Estadísticas</button>
+            </div>
+        </div>
+
+        <!-- Pantalla de instrucciones -->
+        <div id="instructions-screen" class="screen">
+            <div class="screen-header">
+                <h2>📖 Cómo Jugar?</h2>
+                <button id="back-from-instructions" class="btn back-btn">← Volver</button>
+            </div>
+            <div class="instructions-content">
+                <div class="instruction-item">
+                    <h3>🎯 Objetivo</h3>
+                    <p>Aprende vocabulario inglés respondiendo preguntas correctamente.</p>
+                </div>
+                <div class="instruction-item">
+                    <h3>🎮 Cómo Jugar</h3>
+                    <ul>
+                        <li>Lee la palabra en español</li>
+                        <li>Selecciona la traducción correcta en inglés</li>
+                        <li>¡Tienes 4 opciones para elegir!</li>
+                        <li>Gana puntos por respuestas correctas</li>
+                    </ul>
+                </div>
+                <div class="instruction-item">
+                    <h3>🏆 Puntuación</h3>
+                    <ul>
+                        <li>Respuesta correcta: +10 puntos</li>
+                        <li>Respuesta incorrecta: +0 puntos</li>
+                        <li>¡Intenta conseguir la puntuación más alta!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla del juego -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="game-info">
+                    <div class="score">Puntos: <span id="score">0</span></div>
+                    <div class="level">Nivel: <span id="level">1</span></div>
+                    <div class="question-counter">Pregunta: <span id="question-number">1</span>/10</div>
+                </div>
+                <button id="pause-btn" class="btn pause-btn">⏸️ Pausar</button>
+            </div>
+
+            <div class="question-container">
+                <div class="question-card">
+                    <h2 id="question-text">Traduce la siguiente palabra:</h2>
+                    <div class="word-to-translate">
+                        <span id="spanish-word">Casa</span>
+                    </div>
+                </div>
+
+                <div class="options-container">
+                    <button class="option-btn" data-index="0">House</button>
+                    <button class="option-btn" data-index="1">Home</button>
+                    <button class="option-btn" data-index="2">Building</button>
+                    <button class="option-btn" data-index="3">Room</button>
+                </div>
+            </div>
+
+            <div class="feedback-container">
+                <div id="feedback-message" class="feedback-message"></div>
+                <button id="next-btn" class="btn primary-btn" style="display: none;">Siguiente →</button>
+            </div>
+        </div>
+
+        <!-- Pantalla de pausa -->
+        <div id="pause-screen" class="screen">
+            <div class="pause-content">
+                <h2>⏸️ Juego Pausado</h2>
+                <div class="pause-stats">
+                    <p>Puntos actuales: <span id="pause-score">0</span></p>
+                    <p>Nivel actual: <span id="pause-level">1</span></p>
+                </div>
+                <div class="pause-buttons">
+                    <button id="resume-btn" class="btn primary-btn">▶️ Continuar</button>
+                    <button id="restart-btn" class="btn secondary-btn">🔄 Reiniciar</button>
+                    <button id="quit-btn" class="btn danger-btn">❌ Salir</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de resultados -->
+        <div id="results-screen" class="screen">
+            <div class="results-content">
+                <h2>🎉 ¡Juego Completado!</h2>
+                <div class="final-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Puntuación Final:</span>
+                        <span id="final-score" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Respuestas Correctas:</span>
+                        <span id="correct-answers" class="stat-value">0</span>/10
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Nivel Alcanzado:</span>
+                        <span id="final-level" class="stat-value">1</span>
+                    </div>
+                </div>
+                
+                <div class="performance-message" id="performance-message">
+                    ¡Excelente trabajo! 🏆
+                </div>
+
+                <div class="results-buttons">
+                    <button id="play-again-btn" class="btn primary-btn">🔄 Jugar de Nuevo</button>
+                    <button id="back-to-menu-btn" class="btn secondary-btn">🏠 Menú Principal</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de estadísticas -->
+        <div id="stats-screen" class="screen">
+            <div class="screen-header">
+                <h2>📊 Estadísticas</h2>
+                <button id="back-from-stats" class="btn back-btn">← Volver</button>
+            </div>
+            <div class="stats-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Mejor Puntuación</h3>
+                        <p id="best-score">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Partidas Jugadas</h3>
+                        <p id="games-played">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Palabras Aprendidas</h3>
+                        <p id="words-learned">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Nivel Máximo</h3>
+                        <p id="max-level">1</p>
+                    </div>
+                </div>
+                <button id="reset-stats-btn" class="btn danger-btn">🗑️ Resetear Estadísticas</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
